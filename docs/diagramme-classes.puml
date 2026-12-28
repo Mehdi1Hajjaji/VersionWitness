@@ -1,0 +1,42 @@
+@startuml
+title VersionWitness - responsabilités principales
+
+class Main
+class Demo
+class Event {
+  +sequence
+  +kind
+  +actor
+  +documentHash
+  +previousHash
+  +signature
+  +canonical()
+  +hash()
+}
+class Crypto {
+  +sha256()
+  +sign()
+  +verify()
+}
+class TrustRegistry {
+  +load(file, pinnedHash)
+  +get(actor)
+}
+class WorkflowPolicy {
+  +apply(event, role)
+  +finalized()
+}
+class Verifier {
+  +verify(packet, trust, document, pinnedHash)
+}
+
+Main --> Demo
+Main --> Verifier
+Demo --> Event
+Verifier --> Event
+Verifier --> TrustRegistry
+Verifier --> WorkflowPolicy
+Event --> Crypto
+TrustRegistry --> Crypto
+
+@enduml

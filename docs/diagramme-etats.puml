@@ -1,0 +1,19 @@
+@startuml
+title VersionWitness - cycle d'approbation d'une mission
+
+[*] --> Brouillon
+Brouillon --> Soumis : SUBMIT / étudiant
+Soumis --> Partiel : approbation encadrant OU entreprise
+Partiel --> DoublementApprouve : approbation restante
+Soumis --> Soumis : REVISE / nouvelle version
+Partiel --> Soumis : REVISE / invalide l'avis précédent
+DoublementApprouve --> Soumis : REVISE / invalide les deux avis
+DoublementApprouve --> Finalise : FINALIZE / coordinateur
+Finalise --> [*]
+
+note right of Soumis
+  Chaque état référence le SHA-256
+  des octets exacts du document.
+end note
+
+@enduml
