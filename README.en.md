@@ -12,19 +12,18 @@ The scenario draws on versioning and scattered-decision problems studied in info
 
 ## Quick start
 
-Requirements: JDK 17+ and `make`. No external libraries, remote server, or blockchain.
+Requirements: JDK 17+ and `make`. No external libraries, remote server, or blockchain. To see the project immediately after cloning:
 
 ```bash
-make test
-make demo
 make ui
 ```
 
-`make ui` prints a `http://127.0.0.1:...` address to open in your browser. The app stays on this computer and shows two fictional dossiers: a valid workflow and a revision that invalidates earlier approvals. Stop it with `Ctrl+C`. The interface can also verify local files when you provide their paths and the independently expected trust-registry hash. It sends nothing to a remote server.
+`make ui` prints a `http://127.0.0.1:...` address to open in your browser. The app stays on this computer and shows two fictional dossiers: a valid workflow and a revision that invalidates earlier approvals. **No hash needs to be entered for these examples.** Stop it with `Ctrl+C`. To verify your own files, provide their paths and the independently expected trust-registry hash. The interface sends nothing to a remote server.
 
 To inspect the same dossiers on the command line:
 
 ```bash
+make demo
 TRUST_SHA=$(sha256sum build/demo/trust.tsv | cut -d' ' -f1)
 java -cp build/classes versionwitness.Main verify \
   build/demo/valid.packet build/demo/trust.tsv build/demo/mission-v1.txt "$TRUST_SHA"
@@ -33,6 +32,8 @@ java -cp build/classes versionwitness.Main verify \
 ```
 
 The first packet returns `VALID`. The second returns `INVALID at event 5: current document version lacks both fresh approvals` with exit code `2`: the document was revised after both approvals. Computing the trust hash from the same directory is suitable **only for this demo**. In a real process, a verifier must obtain the pinned registry hash through an independent channel.
+
+Run `make test` to execute verification scenarios and counterexamples.
 
 ## What it verifies
 

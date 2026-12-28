@@ -12,19 +12,18 @@ Le scénario est inspiré du problème de versions et de décisions dispersées 
 
 ## Exécution
 
-Prérequis : JDK 17+ et `make`. Aucune bibliothèque externe, aucun serveur distant, aucune blockchain.
+Prérequis : JDK 17+ et `make`. Aucune bibliothèque externe, aucun serveur distant, aucune blockchain. Pour voir le projet immédiatement après le clonage :
 
 ```bash
-make test
-make demo
 make ui
 ```
 
-`make ui` affiche une adresse `http://127.0.0.1:...` à ouvrir dans le navigateur. L'application reste sur cet ordinateur et présente deux dossiers fictifs : un parcours valide et une révision qui invalide les approbations précédentes. Arrêtez-la avec `Ctrl+C`. L'interface permet aussi de vérifier des fichiers locaux en indiquant leurs chemins et l'empreinte attendue du registre de confiance. Elle n'envoie rien à un serveur distant.
+`make ui` affiche une adresse `http://127.0.0.1:...` à ouvrir dans le navigateur. L'application reste sur cet ordinateur et présente deux dossiers fictifs : un parcours valide et une révision qui invalide les approbations précédentes. **Aucune empreinte à saisir pour ces exemples.** Arrêtez-la avec `Ctrl+C`. Pour vérifier vos propres fichiers, indiquez leurs chemins et l'empreinte attendue du registre de confiance. L'interface n'envoie rien à un serveur distant.
 
 Pour examiner les mêmes dossiers en ligne de commande :
 
 ```bash
+make demo
 TRUST_SHA=$(sha256sum build/demo/trust.tsv | cut -d' ' -f1)
 java -cp build/classes versionwitness.Main verify \
   build/demo/valid.packet build/demo/trust.tsv build/demo/mission-v1.txt "$TRUST_SHA"
@@ -33,6 +32,8 @@ java -cp build/classes versionwitness.Main verify \
 ```
 
 Le premier dossier renvoie `VALID`. Le second renvoie `INVALID at event 5: current document version lacks both fresh approvals` et le code de sortie `2` : la fiche a changé après les deux approbations. Le SHA du registre calculé dans cet exemple sert **uniquement à la démonstration** ; dans un vrai processus, le vérificateur doit recevoir cette empreinte par un canal indépendant.
+
+Lancez `make test` pour exécuter les scénarios de vérification et les contre-exemples.
 
 ## Créer un parcours fictif personnalisé
 
