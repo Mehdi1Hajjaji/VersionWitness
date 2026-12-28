@@ -8,13 +8,23 @@ In an internship workflow, a student may revise a mission document after a super
 
 The scenario draws on versioning and scattered-decision problems studied in information-system analysis. The demo uses **fictional data only** and contains no coursework documents or interview material.
 
+![Local interface showing the rejection of stale approvals](docs/interface-preview.png)
+
 ## Quick start
 
-Requirements: JDK 17+ and `make`. No external libraries, server, or blockchain.
+Requirements: JDK 17+ and `make`. No external libraries, remote server, or blockchain.
 
 ```bash
 make test
 make demo
+make ui
+```
+
+`make ui` prints a `http://127.0.0.1:...` address to open in your browser. The app stays on this computer and shows two fictional dossiers: a valid workflow and a revision that invalidates earlier approvals. Stop it with `Ctrl+C`. The interface can also verify local files when you provide their paths and the independently expected trust-registry hash. It sends nothing to a remote server.
+
+To inspect the same dossiers on the command line:
+
+```bash
 TRUST_SHA=$(sha256sum build/demo/trust.tsv | cut -d' ' -f1)
 java -cp build/classes versionwitness.Main verify \
   build/demo/valid.packet build/demo/trust.tsv build/demo/mission-v1.txt "$TRUST_SHA"
@@ -32,7 +42,7 @@ The first packet returns `VALID`. The second returns `INVALID at event 5: curren
 - Signer roles and business transitions: student submission, supervisor approval, company approval, and coordinator finalization.
 - A revision resets approvals; the two roles must approve the new version.
 
-The [state diagram](docs/diagramme-etats.puml) captures the business policy, and the [class diagram](docs/diagramme-classes.puml) separates the model, policy, cryptography, and verifier. `make test` covers a valid revision followed by fresh approvals and adversarial traces, including stale approvals, tampered signatures, changed documents, role changes, shared keys, reordering, and truncation. The project compiles with `--release 17 -Xlint:all -Werror`.
+The [state diagram](docs/diagramme-etats.puml) captures the business policy, the [class diagram](docs/diagramme-classes.puml) separates the model, policy, cryptography, and verifier, and the [sequence diagram](docs/diagramme-sequence.puml) shows a refusal after revision. The [project presentation](docs/presentation-projet.md) states the application scope and portfolio claims in French. `make test` covers a valid revision followed by fresh approvals and adversarial traces, including stale approvals, tampered signatures, changed documents, role changes, shared keys, reordering, and truncation. The project compiles with `--release 17 -Xlint:all -Werror`.
 
 For a custom fictional workflow, the CLI provides `keygen ACTOR ROLE DIRECTORY`, `trust TRUST_FILE PUBLIC_FILES...`, and `append PACKET KIND ACTOR PRIVATE_KEY DOCUMENT`. The French README contains a complete command example. Generated private keys are **unencrypted demonstration keys** under the Git-ignored `build/` directory; do not use them for real approvals.
 

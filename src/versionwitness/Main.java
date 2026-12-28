@@ -15,6 +15,10 @@ public final class Main {
     private Main() { }
 
     public static void main(String[] args) throws Exception {
+        if (args.length == 1 && args[0].equals("ui")) {
+            WebUi.launch();
+            return;
+        }
         if (args.length == 4 && args[0].equals("keygen")) {
             keygen(args[1], args[2], Path.of(args[3]));
             return;
@@ -51,7 +55,7 @@ public final class Main {
             }
             return;
         }
-        System.err.println("Usage: Main keygen ACTOR ROLE DIRECTORY | trust TRUST_FILE PUBLIC_FILES..."
+        System.err.println("Usage: Main ui | keygen ACTOR ROLE DIRECTORY | trust TRUST_FILE PUBLIC_FILES..."
                 + " | append PACKET KIND ACTOR PRIVATE_KEY DOCUMENT"
                 + " | verify PACKET TRUST DOCUMENT PINNED_TRUST_SHA256 | demo DIRECTORY");
         System.exit(1);

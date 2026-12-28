@@ -1,6 +1,6 @@
 SOURCES := $(wildcard src/versionwitness/*.java)
 
-.PHONY: all test demo clean
+.PHONY: all test demo ui clean
 
 all: build/.compiled
 
@@ -14,6 +14,9 @@ test: all
 
 demo: all
 	java -cp build/classes versionwitness.Main demo build/demo
+
+ui: all
+	java -cp build/classes versionwitness.Main ui
 
 clean:
 	rm -rf build

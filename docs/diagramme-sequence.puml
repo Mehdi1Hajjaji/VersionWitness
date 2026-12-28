@@ -1,0 +1,26 @@
+@startuml
+title VersionWitness - une révision invalide les accords précédents
+
+actor Étudiant
+actor Encadrant
+actor Entreprise
+actor Coordinateur
+participant "Journal signé" as Journal
+participant "Vérificateur indépendant" as Verif
+
+Étudiant -> Journal : SUBMIT (SHA-256 version 1, signature)
+Encadrant -> Journal : SUPERVISOR_APPROVE (version 1, signature)
+Entreprise -> Journal : COMPANY_APPROVE (version 1, signature)
+Étudiant -> Journal : REVISE (SHA-256 version 2, signature)
+Coordinateur -> Journal : FINALIZE (version 2, signature)
+Verif -> Journal : Lire les événements et les signatures
+Verif -> Verif : Vérifier registre épinglé, chaîne, rôles et document
+Verif -> Verif : REVISE remet les deux approbations à zéro
+Verif --> Coordinateur : REFUS - version 2 sans nouveaux accords
+
+note right of Verif
+  Le journal peut être entièrement signé
+  tout en ne justifiant pas la décision finale.
+end note
+
+@enduml

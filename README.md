@@ -8,13 +8,23 @@ Dans un suivi de stage, un étudiant peut modifier sa fiche de mission après qu
 
 Le scénario est inspiré du problème de versions et de décisions dispersées étudié en analyse et conception d'un système d'information. Il utilise un dossier **entièrement fictif** et ne contient aucun document ni témoignage du cours.
 
+![Interface locale montrant le refus d'une approbation devenue obsolète](docs/interface-preview.png)
+
 ## Exécution
 
-Prérequis : JDK 17+ et `make`. Aucune bibliothèque externe, aucun serveur, aucune blockchain.
+Prérequis : JDK 17+ et `make`. Aucune bibliothèque externe, aucun serveur distant, aucune blockchain.
 
 ```bash
 make test
 make demo
+make ui
+```
+
+`make ui` affiche une adresse `http://127.0.0.1:...` à ouvrir dans le navigateur. L'application reste sur cet ordinateur et présente deux dossiers fictifs : un parcours valide et une révision qui invalide les approbations précédentes. Arrêtez-la avec `Ctrl+C`. L'interface permet aussi de vérifier des fichiers locaux en indiquant leurs chemins et l'empreinte attendue du registre de confiance. Elle n'envoie rien à un serveur distant.
+
+Pour examiner les mêmes dossiers en ligne de commande :
+
+```bash
 TRUST_SHA=$(sha256sum build/demo/trust.tsv | cut -d' ' -f1)
 java -cp build/classes versionwitness.Main verify \
   build/demo/valid.packet build/demo/trust.tsv build/demo/mission-v1.txt "$TRUST_SHA"
@@ -49,7 +59,7 @@ Les clés privées générées ici sont stockées sans chiffrement dans `build/`
 - Rôle de chaque signataire et transitions du parcours : `SUBMIT`, approbations de l'encadrant et de l'entreprise, `FINALIZE`.
 - `REVISE` remplace la version active et invalide les approbations précédentes. Les deux rôles doivent alors approuver la nouvelle version.
 
-Le [diagramme d'états](docs/diagramme-etats.puml) décrit la règle métier ; le [diagramme de classes](docs/diagramme-classes.puml) montre la séparation entre modèle, politique, cryptographie et vérification. La compilation utilise `--release 17 -Xlint:all -Werror`. Les essais couvrent un parcours valide, une révision suivie de nouvelles approbations et des cas adverses : changement du fichier, signature modifiée, registre non épinglé, rôle erroné, clé partagée entre rôles, réordonnancement, troncature et approbations périmées.
+Le [diagramme d'états](docs/diagramme-etats.puml) décrit la règle métier ; le [diagramme de classes](docs/diagramme-classes.puml) montre la séparation entre modèle, politique, cryptographie et vérification ; le [diagramme de séquence](docs/diagramme-sequence.puml) montre un refus après révision. La [note de présentation](docs/presentation-projet.md) précise ce que le projet démontre pour un dossier de candidature. La compilation utilise `--release 17 -Xlint:all -Werror`. Les essais couvrent un parcours valide, une révision suivie de nouvelles approbations et des cas adverses : changement du fichier, signature modifiée, registre non épinglé, rôle erroné, clé partagée entre rôles, réordonnancement, troncature et approbations périmées.
 
 ## Limites honnêtes
 
